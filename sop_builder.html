@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOP Builder - Assembly Procedure Tool</title>
+<title>SOP the Builder</title>
 <style id="fallbackPrintStyle">
 @media print{ @page{size:letter;margin:14mm 15mm} }
 </style>
@@ -37,8 +37,8 @@ label{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;l
 
 /* ===== Sidebar ===== */
 #side{width:305px;flex:none;background:#fbfbfd;border-right:1px solid var(--hair2);display:flex;flex-direction:column}
-#side .shead{padding:10px 12px;border-bottom:1px solid var(--hair2);display:flex;gap:8px}
-#side .shead button{flex:1;font-size:12.5px;padding:7px;border-radius:980px;border:1px solid var(--hair);background:#fff;font-weight:500;color:var(--txt)}
+#side .shead{padding:10px 10px;border-bottom:1px solid var(--hair2);display:flex;gap:6px}
+#side .shead button{flex:1;font-size:12px;padding:7px 4px;white-space:nowrap;border-radius:980px;border:1px solid var(--hair);background:#fff;font-weight:500;color:var(--txt)}
 #side .shead button:hover{background:#f0f0f2}
 #tree{overflow-y:auto;flex:1;padding:10px}
 .navdoc{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:var(--ri);border:1px solid var(--hair2);background:#fff;font-weight:600;color:var(--txt);margin-bottom:10px;font-size:12.5px}
@@ -55,7 +55,6 @@ label{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;l
 .stepitem:hover{background:#f0f0f3}
 .stepitem .sn{font-weight:600;color:var(--teal);flex:none;font-variant-numeric:tabular-nums}
 .stepitem .st{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.stepitem .done{color:var(--ok);flex:none;font-size:11px}
 .addstep{display:block;width:100%;text-align:left;padding:4px 12px;font-size:12px;color:var(--blue);background:none;border:none;font-weight:500}
 .addstep:hover{text-decoration:underline}
 #resizer{width:5px;flex:none;cursor:col-resize;background:transparent;transition:background .15s}
@@ -71,6 +70,26 @@ label{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;l
 .inum{font-weight:600;color:var(--teal);padding-top:8px;min-width:26px;text-align:right;font-variant-numeric:tabular-nums;flex:none;font-size:13px}
 .itext{flex:1;resize:none;overflow:hidden;min-height:36px;line-height:1.45}
 .instrhint{font-size:11.5px;color:var(--mut);margin-top:6px}
+.stag{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:980px;background:#fdecd2;color:#9a5b00}
+.stag.na,.stag.skip{background:#e8e8ed;color:#6e6e73}
+.stag.progress{background:#dbeafe;color:#1d4ed8}
+.stag.done{background:#e6f6ea;color:#1a7f37}
+.stag.bad{background:#fde8e8;color:#c62828}
+.recchip{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:980px;white-space:nowrap}
+.recchip.ok{background:#e6f6ea;color:#1a7f37}
+.recchip.bad{background:#fde8e8;color:#c62828}
+table.rectab td.val input,table.rectab td.val select{font-weight:600;border:1.5px solid rgba(0,113,227,.55);background:#f5f9ff}
+table.rectab input:disabled{background:#f5f5f7;color:transparent;border-color:transparent}
+.reclim{font-size:12px;color:var(--mut);white-space:nowrap}
+.recstep{font-weight:600;color:var(--blue);cursor:pointer;white-space:nowrap}
+.recsum{display:flex;gap:10px;flex-wrap:wrap}
+.recsum div{flex:1;min-width:130px;background:#f5f5f7;border-radius:12px;padding:10px 14px}
+.recsum b{display:block;font-size:22px;font-weight:700}
+.recsum span{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.p-rec-ok{color:#1a7f37;font-weight:700}
+.p-rec-bad{color:#c62828;font-weight:700}
+.holdbar{max-width:980px;margin-bottom:12px;padding:10px 14px;border-radius:12px;background:#fff4e0;border:1px solid #f0c98a;color:#7a4a00;font-size:13px;font-weight:600}
+.holdbar.na,.holdbar.skip{background:#f0f0f3;border-color:#d2d2d7;color:#56565b}
 .ctxmenu{position:fixed;z-index:300;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border:1px solid var(--hair);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.2);padding:6px;min-width:190px}
 .ctxmenu button{display:block;width:100%;text-align:left;border:none;background:none;padding:8px 12px;border-radius:8px;font-size:13px;color:var(--txt)}
 .ctxmenu button:hover{background:rgba(0,113,227,.09)}
@@ -185,20 +204,108 @@ body.paged #printdoc{max-width:none;box-shadow:none;padding:0;background:transpa
 .pagedjs_page{background:#fff;box-shadow:0 2px 18px rgba(0,0,0,.18);margin:0 auto 16px}
 .pghead img{height:22px}
 .covsig{font-family:"Snell Roundhand","Segoe Script","Brush Script MT",cursive;font-size:16px;color:#123a63}
+.p-stag{font-size:9.5px;font-weight:700;padding:1px 7px;border-radius:10px;background:#fdecd2;color:#9a5b00;white-space:nowrap;vertical-align:middle}
+.p-stag.na,.p-stag.skip{background:#e8e8ed;color:#56565b}
+.p-stag.progress{background:#dbeafe;color:#1d4ed8}
+.p-stag.done{background:#e6f6ea;color:#1a7f37}
+.p-hold{border:1.5px dashed #d08a1e;background:#fff7e8;color:#7a4a00;padding:7px 10px;margin:0 0 8px;font-size:12px;border-radius:6px;page-break-inside:avoid;break-inside:avoid}
+.p-hold.na,.p-hold.skip{border-color:#a1a1a6;background:#f5f5f7;color:#56565b}
 #side .shead button.sel{background:rgba(0,113,227,.1);border-color:rgba(0,113,227,.45);color:var(--blue);font-weight:600}
+.stepnav{max-width:980px;display:flex;gap:10px;align-items:center;margin:4px 0 36px;flex-wrap:wrap}
+.stepnav .navb{padding:9px 18px;font-size:13.5px;font-weight:600}
+.stepnav .grow{flex:1}
+.stepnav button:disabled{opacity:.38;cursor:default}
+.stepnav .navmid{display:flex;align-items:center;gap:8px}
+.stepnav .navmid span{font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.stepnav .navmid select{width:160px}
+/* ===== dark mode (editor only; the printed document always stays light) ===== */
+body.dark{--bg:#161618;--card:#232326;--txt:#f2f2f4;--mut:#9c9ca4;--hair:#3e3e44;--hair2:#2f2f34;--blue:#4da3ff;--blueh:#6cb4ff;--teal:#4cc3e0;--ok:#4cc26a;--red:#ff6b6b}
+body.dark #app{color-scheme:dark}
+body.dark #app input,body.dark #app select,body.dark #app textarea{background:#1a1a1d;color:var(--txt)}
+body.dark #app .secthead input{background:transparent}
+body.dark #app .secthead input:focus{background:#1a1a1d}
+body.dark #topbar{background:rgba(28,28,30,.86);border-bottom-color:rgba(255,255,255,.1)}
+body.dark .tbtn,body.dark #side .shead button,body.dark .sbtn,body.dark .movb,body.dark .dngr,body.dark .ppechip,body.dark .navdoc{background:#2b2b2f;color:var(--txt)}
+body.dark .dngr{color:var(--red)}
+body.dark .tbtn:hover,body.dark #side .shead button:hover,body.dark .sbtn:hover,body.dark .movb:hover{background:#37373c}
+body.dark .dngr:hover,body.dark .rowdel:hover,body.dark .ctxmenu button.danger:hover{background:#3a2326}
+body.dark .tbtn.primary{background:var(--blue);border-color:var(--blue);color:#0b1220}
+body.dark .tbtn.primary:hover{background:var(--blueh)}
+body.dark #side .shead button.sel,body.dark .ppechip.on{background:rgba(77,163,255,.16);border-color:rgba(77,163,255,.5);color:var(--blue)}
+body.dark #side{background:#1b1b1e}
+body.dark .secthead{background:#2b2b2f}
+body.dark .stepitem:hover{background:#2b2b2f}
+body.dark .navdoc.sel,body.dark .stepitem.sel{background:rgba(77,163,255,.14);border-color:rgba(77,163,255,.45)}
+body.dark .iconb:hover{background:#3a3a40}
+body.dark .card{border-color:rgba(255,255,255,.07);box-shadow:none}
+body.dark .imgslot,body.dark .sigbox{background:#1d1d20}
+body.dark .recsum div{background:#2b2b2f}
+body.dark table.rectab td.val input,body.dark table.rectab td.val select{background:#16263a;border-color:rgba(77,163,255,.6)}
+body.dark #app table.rectab input:disabled{background:#232326;color:transparent;border-color:transparent}
+body.dark .holdbar{background:#3a2f1a;border-color:#6b5320;color:#ffd58a}
+body.dark .holdbar.na,body.dark .holdbar.skip{background:#2b2b2f;border-color:#45454b;color:#c4c4cc}
+body.dark .ctxmenu{background:rgba(40,40,44,.97)}
+body.dark .sigline{color:#9cc7ff;border-bottom-color:#4a5563}
+body.dark .pill{background:rgba(76,195,224,.14)}
+body.dark .addrow{background:rgba(77,163,255,.14)}
+body.dark .addrow:hover{background:rgba(77,163,255,.24)}
+body.dark #pbar{background:rgba(28,28,30,.9);border-bottom-color:rgba(255,255,255,.1)}
+body.dark #ver{color:#6f6f77}
+/* ===== top bar v2 ===== */
+.ic{width:16px;height:16px;flex:none;display:block}
+#topbar .brand{font-weight:700;font-size:15px;letter-spacing:.01em;color:var(--txt);white-space:nowrap}
+#topbar .brand.withlogo{font-size:13px;font-weight:600;border-left:1px solid var(--hair);padding-left:12px}
+.logochip{display:inline-flex;align-items:center;border-radius:8px}
+.seg{display:inline-flex;align-items:stretch;border:1px solid var(--hair);border-radius:10px;background:#fff;overflow:hidden}
+.segb{display:inline-flex;align-items:center;gap:7px;border:none;background:transparent;color:var(--txt);padding:7px 13px;font-size:12.5px;font-weight:500;transition:background .15s}
+.segb + .segb{border-left:1px solid var(--hair2)}
+.segb:hover{background:#f0f0f2}
+.seglab{display:inline-flex;align-items:center;gap:6px;padding:0 10px 0 11px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#1a7f37;background:#eef8f0;border-right:1px solid var(--hair2)}
+.tbtn.withic{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:7px 15px}
+.iconbtn{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid var(--hair);background:#fff;color:var(--txt);display:inline-flex;align-items:center;justify-content:center;margin-left:4px;transition:background .15s}
+.iconbtn:hover{background:#f0f0f2}
+.iconbtn .ic{width:17px;height:17px}
+.iconbtn .i-sun{display:none}
+body.dark .iconbtn .i-sun{display:block} body.dark .iconbtn .i-moon{display:none}
+body.dark .seg,body.dark .iconbtn{background:#2b2b2f}
+body.dark .segb:hover,body.dark .iconbtn:hover{background:#37373c}
+body.dark .seglab{background:rgba(76,194,106,.14);color:#6fd488}
+body.dark .iconbtn{color:#ffd76a}
+body.dark .logochip.onlight{background:#fff;padding:3px 8px}
+/* done tick in the step list */
+.tick{flex:none;width:16px;height:16px;border-radius:50%;background:var(--ok);color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.tick .ic{width:10px;height:10px}
+body.dark .tick{color:#10240f}
+/* team quick pick */
+.teamrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+.teamrow .who{border:1px solid var(--hair);background:#fff;color:var(--txt);border-radius:980px;padding:5px 12px;font-size:12.5px;font-weight:500}
+.teamrow .who:hover{background:#f0f0f2}
+.teamrow .who.on{background:rgba(0,113,227,.1);border-color:rgba(0,113,227,.5);color:var(--blue);font-weight:600}
+.teamrow .who small{color:var(--mut);font-weight:400;margin-left:5px}
+body.dark .teamrow .who{background:#2b2b2f}
+body.dark .teamrow .who:hover{background:#37373c}
+body.dark .teamrow .who.on{background:rgba(77,163,255,.16);border-color:rgba(77,163,255,.5)}
+.logoprev{border:1px solid var(--hair2);border-radius:10px;padding:10px;display:inline-block}
+.logoprev img{max-height:44px;max-width:260px;display:block}
 </style>
 </head>
 <body>
 <div id="app">
   <div id="topbar">
-    <img class="logo" id="logoTop" alt="" style="display:none"><span id="brandTxt" style="font-weight:700;font-size:15px;letter-spacing:.01em">SOP Builder</span>
-    <div class="sub">Assembly Procedure Builder <span id="ver"></span></div>
+    <span class="logochip" id="logoChip" style="display:none"><img class="logo" id="logoTop" alt=""></span>
+    <span id="brandTxt" class="brand">SOP the Builder</span>
     <div class="grow"></div>
-    <button class="tbtn" onclick="saveJSON()" title="Save the full project (steps + images) as a .json file">Save Project</button>
-    <button class="tbtn" onclick="document.getElementById('loadfile').click()">Import Project</button>
-    <button class="tbtn" onclick="exportXLSX()">Export Excel</button>
-    <button class="tbtn" onclick="document.getElementById('xlsxfile').click()">Import Excel</button>
-    <button class="tbtn primary" onclick="showPreview()">Preview / PDF</button>
+    <div class="seg" title="Project file (.json): the master working file with all steps and images">
+      <button class="segb" onclick="openProject()" title="Open a project file (.json)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1H3z"/><path d="M3 10h18l-1.6 8.2a1 1 0 0 1-1 .8H5.6a1 1 0 0 1-1-.8z"/></svg><span>Open</span></button>
+      <button class="segb" onclick="saveJSON()" title="Save the full project (steps and images) as a .json file"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3"/><rect x="7.5" y="13" width="9" height="8"/></svg><span>Save</span></button>
+    </div>
+    <div class="seg xl" title="Excel workbook">
+      <span class="seglab"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg><span>Excel</span></span>
+      <button class="segb" onclick="openExcel()" title="Import a workbook exported by this tool">Import</button>
+      <button class="segb" onclick="exportXLSX()" title="Export all steps, parts, records and images to .xlsx">Export</button>
+    </div>
+    <button class="tbtn primary withic" onclick="showPreview()" title="Build the formal document and print or save it as PDF"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Preview / PDF</span></button>
+    <button class="iconbtn" id="themeBtn" onclick="toggleTheme()" title="Switch to dark mode" aria-label="Switch between light and dark mode"><span class="i-moon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="i-sun"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></span></button>
     <input type="file" id="loadfile" accept=".json,application/json" style="display:none" onchange="loadJSON(this)">
     <input type="file" id="xlsxfile" accept=".xlsx" style="display:none" onchange="importXLSX(this)">
   </div>
@@ -207,6 +314,7 @@ body.paged #printdoc{max-width:none;box-shadow:none;padding:0;background:transpa
       <div class="shead">
         <button id="btnDoc" onclick="selectDoc()">Document</button>
         <button id="btnBom" onclick="selectBOM()">BOM</button>
+        <button id="btnRec" onclick="selectRecords()">Records</button>
         <button onclick="addSection()">+ Section</button>
       </div>
       <div id="tree"></div>
@@ -231,7 +339,7 @@ body.paged #printdoc{max-width:none;box-shadow:none;padding:0;background:transpa
 <div id="ctx" class="ctxmenu" style="display:none"></div>
 
 <script>
-const APP_VERSION = "0.10.0", APP_DATE = "2026-08-12";
+const APP_VERSION = "1.0.0", APP_DATE = "2026-12-17";
 
 /* ================= CONSTANTS ================= */
 const PPE_OPTS = ["ESD Wrist Strap","Nitrile Gloves","Finger Cots","Safety Glasses","Cleanroom Smock","Hairnet / Beard Cover","Face Mask","ESD-safe Footwear"];
@@ -241,14 +349,48 @@ const nid = () => "id" + (uid++);
 
 function newStep(title){
   return { id:nid(), title:title||"New Step", lines:[""], duration:{v:"",u:"min"}, parallel:"",
+    status:"", statusNote:"",
     parts:[], tools:[], specs:[], ppe:["ESD Wrist Strap","Nitrile Gloves"], warnings:[],
+    records:[],
     qc:{criteria:"", result:"", remarks:"", images:[]},
     images:{cad:null, real:null, extra:[]},
     exec:{performedBy:"", start:"", end:"", opSign:null, verifiedBy:"", verSign:null} };
 }
+const STEP_STATUS = {"":"Not started", "progress":"In progress", "done":"Done", "hold":"On hold", "skip":"Skipped", "na":"Not applicable"};
+const STATUS_TAG = {progress:"WIP", hold:"HOLD", skip:"SKIP", na:"N/A"}; /* done shows as a tick, not a tag */
+const ICON_CHECK = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const STATUS_BANNER = ["hold","skip","na"]; /* statuses that mean the step is not being performed */
+function stagHTML(st){ return STATUS_TAG[st.status]?`<span class="stag ${st.status}" title="${STEP_STATUS[st.status]}">${STATUS_TAG[st.status]}</span>`:""; }
 const PART_TYPES = ["Part","Fastener","Consumable","Input","Other"];
 const TOOL_TYPES = ["Tool","Consumable","Equipment"];
 const DUR_UNITS = ["min","hr","sec"];
+const REC_TYPES = ["Number","Text","Pass / Fail"];
+const REC_UNITS = ["N·m","cN·m","in·lbf","mm","µm","g","kg","°C","%RH","Ω","kΩ","MΩ","V","mA","A","W","min","h","psi"];
+function normRecord(r){ r=r||{}; return { label:r.label||"", type:REC_TYPES.includes(r.type)?r.type:"Text", unit:r.unit||"", min:r.min==null?"":String(r.min), max:r.max==null?"":String(r.max), value:r.value==null?"":String(r.value) }; }
+/* "" = nothing to judge, "ok" = pass or inside limits, "bad" = fail or outside limits */
+function recStatus(r){
+  const v=String(r.value==null?"":r.value).trim();
+  if(v==="") return "";
+  if(r.type==="Pass / Fail") return v==="PASS"?"ok":(v==="FAIL"?"bad":"");
+  if(r.type!=="Number") return "";
+  const n=Number(v); if(isNaN(n)) return "bad";
+  const lo=String(r.min).trim()===""?NaN:Number(r.min), hi=String(r.max).trim()===""?NaN:Number(r.max);
+  if(isNaN(lo)&&isNaN(hi)) return "";
+  if((!isNaN(lo)&&n<lo)||(!isNaN(hi)&&n>hi)) return "bad";
+  return "ok";
+}
+function recLimits(r){
+  if(r.type!=="Number") return "";
+  const lo=String(r.min).trim(), hi=String(r.max).trim();
+  if(lo!==""&&hi!=="") return lo+" to "+hi;
+  if(lo!=="") return "min "+lo;
+  if(hi!=="") return "max "+hi;
+  return "";
+}
+function recResultText(r){ const s=recStatus(r); if(!s) return ""; if(r.type==="Pass / Fail") return s==="ok"?"PASS":"FAIL"; return s==="ok"?"IN LIMITS":"OUT OF LIMITS"; }
+function recChip(r){ const s=recStatus(r); return s?`<span class="recchip ${s}">${recResultText(r)}</span>`:""; }
+function recFilled(r){ return String(r.value==null?"":r.value).trim()!==""; }
+function stepRecBad(st){ return (st.records||[]).some(r=>recStatus(r)==="bad"); }
 function guessType(pn, name){
   const s = ((pn||"")+" "+(name||"")).toLowerCase();
   if(/^m\d|m\d+x|shcs|csk|dowel|set screw|standoff|bolt|screw|fastener|nut|washer/.test(s)) return "Fastener";
@@ -273,15 +415,25 @@ function migrate(d){
   d.customPPE = d.customPPE||[];
   d.meta.sigs = d.meta.sigs||{prepared:null,reviewed:null,approved:null};
   d.meta.company=d.meta.company||""; d.meta.footerText=d.meta.footerText||"";
-  d.meta.confidential=d.meta.confidential||""; d.meta.logo=d.meta.logo||null;
+  d.meta.confidential=d.meta.confidential||""; d.meta.logo=d.meta.logo||null; d.meta.logoDark=d.meta.logoDark||null;
+  d.team = (d.team||[]).map(p=>typeof p==="string"?{name:p,role:""}:{name:(p&&p.name)||"",role:(p&&p.role)||""});
   /* keep the id counter above every existing id so new/duplicated items never collide */
   (d.sections||[]).forEach(sc=>{
     [sc.id, ...sc.steps.map(s=>s.id)].forEach(id=>{
       const m=/^id(\d+)$/.exec(id||""); if(m) uid=Math.max(uid, +m[1]+1);
     });
   });
+  /* repair duplicate or missing ids left by older versions */
+  const seenIds=new Set();
+  (d.sections||[]).forEach(sc=>{
+    if(!sc.id||seenIds.has(sc.id)) sc.id=nid();
+    seenIds.add(sc.id);
+    sc.steps.forEach(st=>{ if(!st.id||seenIds.has(st.id)) st.id=nid(); seenIds.add(st.id); });
+  });
   (d.sections||[]).forEach(sc=>sc.steps.forEach(st=>{
     st.duration = parseDur(st.duration);
+    st.status = STEP_STATUS[st.status]!==undefined ? st.status : "";
+    st.statusNote = st.statusNote||"";
     if(!Array.isArray(st.lines)) st.lines = parseLines(st.desc||"");
     if(!st.lines.length) st.lines = [""];
     delete st.desc;
@@ -294,6 +446,7 @@ function migrate(d){
       type: t.type|| (/wipe|ipa|adhesive|swab|bag|mat\b/i.test(t.name||"")?"Consumable":"Tool"),
       name: t.name||"", spec: t.spec||"", link: t.link||"" }));
     st.qc = st.qc||{}; st.qc.images = st.qc.images||[];
+    st.records = (st.records||[]).map(normRecord);
     st.images.extra = st.images.extra||[];
   }));
   return d;
@@ -306,11 +459,12 @@ function blankState(){
   return {
     meta:{ title:"Assembly Procedure", subtitle:"", docNo:"", rev:"A", date:today,
       program:"", site:"", preparedBy:"", reviewedBy:"", approvedBy:"",
-      company:"", footerText:"", confidential:"", logo:null,
+      company:"", footerText:"", confidential:"", logo:null, logoDark:null,
       scope:"", generalNotes:"",
       sigs:{prepared:null,reviewed:null,approved:null} },
     revHistory:[ {rev:"A", date:today, desc:"Initial release", author:""} ],
     customPPE:[],
+    team:[],
     sections:[]
   };
 }
@@ -333,6 +487,7 @@ function fmtDT(v){ if(!v) return "-"; try{ return new Date(v).toLocaleString([],
 function renderTree(){
   $("btnDoc").classList.toggle("sel", sel.type==="doc");
   $("btnBom").classList.toggle("sel", sel.type==="bom");
+  $("btnRec").classList.toggle("sel", sel.type==="rec");
   let h = "";
   state.sections.forEach((sc,si)=>{
     h += `<div class="sect" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="dropOnSection(event,'${sc.id}')"><div class="secthead" oncontextmenu="openCtx(event,'sect','${sc.id}')" title="Right click to duplicate or delete">
@@ -343,7 +498,7 @@ function renderTree(){
       <button class="iconb" title="Delete section" onclick="delSection('${sc.id}')">&#10005;</button>
     </div>`;
     sc.steps.forEach(st=>{
-      const signed = st.exec.opSign ? `<span class="done">&#10003;</span>` : "";
+      const signed = (st.status==="done"||st.exec.opSign) ? `<span class="tick" title="${st.exec.opSign?"Signed by "+esc(st.exec.opSign.name):"Done"}">${ICON_CHECK}</span>` : "";
       h += `<button class="stepitem ${sel.stepId===st.id?'sel':''}" draggable="true"
         ondragstart="dragStart(event,'${sc.id}','${st.id}')"
         ondragover="event.preventDefault();event.stopPropagation();this.classList.add('dragover')"
@@ -351,13 +506,13 @@ function renderTree(){
         ondrop="dropOnStep(event,'${sc.id}','${st.id}')"
         oncontextmenu="openCtx(event,'step','${sc.id}','${st.id}')"
         onclick="selectStep('${sc.id}','${st.id}')">
-        <span class="sn">${stepNo(sc,st)}</span><span class="st">${esc(st.title)}</span>${signed}</button>`;
+        <span class="sn">${stepNo(sc,st)}</span><span class="st">${esc(st.title)}</span>${stagHTML(st)}${stepRecBad(st)?`<span class="stag bad" title="A recorded value is out of limits">!</span>`:""}${signed}</button>`;
     });
     h += `<button class="addstep" onclick="addStep('${sc.id}')">+ Add step</button></div>`;
   });
   if(!state.sections.length){
     h += `<div class="mut" style="padding:12px 10px;line-height:1.6">This project is empty.<br><br>
-      Click <b>+ Section</b> above to start a new procedure, or use <b>Import Project</b> in the top bar to open an existing .json project file.</div>`;
+      Click <b>+ Section</b> above to start a new procedure, or use <b>Open</b> in the top bar to open an existing .json project file.</div>`;
   }
   $("tree").innerHTML = h;
 }
@@ -367,14 +522,18 @@ function moveSection(id,d){ const i=state.sections.findIndex(s=>s.id===id), j=i+
 function addStep(sectId){ const sc=findSect(sectId); const st=newStep(); sc.steps.push(st); selectStep(sectId, st.id); }
 function selectDoc(){ sel={type:"doc",sectId:null,stepId:null}; renderAll(); }
 function selectBOM(){ sel={type:"bom",sectId:null,stepId:null}; renderAll(); $("main").scrollTop=0; }
+function selectRecords(){ sel={type:"rec",sectId:null,stepId:null}; renderAll(); $("main").scrollTop=0; }
 function selectStep(sectId,stepId){ sel={type:"step",sectId,stepId}; renderAll(); $("main").scrollTop=0; }
 function updateBrand(){
-  const l=state.meta.logo;
-  $("logoTop").style.display = l?"block":"none";
-  if(l && $("logoTop").src!==l) $("logoTop").src=l;
-  $("brandTxt").style.display = l?"none":"inline";
+  const m=state.meta, dark=document.body.classList.contains("dark");
+  const l = dark ? (m.logoDark||m.logo) : (m.logo||m.logoDark);
+  $("logoChip").style.display = l?"inline-flex":"none";
+  /* a light mode logo shown in dark mode sits on a white chip so it stays readable */
+  $("logoChip").classList.toggle("onlight", !!l && dark && !m.logoDark);
+  if(l && $("logoTop").getAttribute("src")!==l) $("logoTop").src=l;
+  $("brandTxt").classList.toggle("withlogo", !!l);
 }
-function renderAll(){ updateBrand(); renderTree(); if(sel.type==="doc") renderDocPanel(); else if(sel.type==="bom") renderBOMPanel(); else renderStepPanel(); }
+function renderAll(){ updateBrand(); renderTree(); if(sel.type==="doc") renderDocPanel(); else if(sel.type==="bom") renderBOMPanel(); else if(sel.type==="rec") renderRecPanel(); else renderStepPanel(); }
 
 /* ---- drag and drop of steps (works across sections) ---- */
 let dragInfo = null;
@@ -450,15 +609,26 @@ function renderDocPanel(){
       }).join("")}
     </div>
   </div>
+  <div class="card"><h3>Assembly Team</h3>
+    <div class="mut" style="font-size:13px;line-height:1.6;margin-bottom:10px">List everyone who performs or verifies steps. In each step you then pick the name with one click: picking the operator also stamps the start time, and signing asks for one confirmation and stamps the end time.</div>
+    ${state.team.length?`<table class="etab"><tr><th>Name</th><th style="width:300px">Role (optional)</th><th style="width:30px"></th></tr>
+    ${state.team.map((p,i)=>`<tr>
+      <td><input value="${esc(p.name)}" placeholder="Full name" oninput="state.team[${i}].name=this.value"></td>
+      <td><input value="${esc(p.role)}" placeholder="e.g. Operator, QA, Witness" oninput="state.team[${i}].role=this.value"></td>
+      <td><button class="rowdel" onclick="state.team.splice(${i},1);renderDocPanel()">&#10005;</button></td></tr>`).join("")}</table>`:""}
+    <button class="addrow" onclick="state.team.push({name:'',role:''});renderDocPanel()">+ Add team member</button>
+  </div>
   <div class="card"><h3>Branding (saved in the project file, the tool itself stays generic)</h3>
     <div class="grid g2">
       <div>
-        <label>Logo (shown in the top bar, on the cover and in page headers)</label>
-        ${m.logo?`<div style="background:#fff;border:1px solid var(--hair2);border-radius:10px;padding:10px;display:inline-block"><img src="${m.logo}" style="max-height:44px;max-width:260px;display:block"></div>
+        ${[["logo","Logo for light mode and for the printed document","#fff"],["logoDark","Logo for dark mode (optional)","#1c1c1e"]].map(([k,lab,bg])=>`
+        <label style="margin-top:${k==="logo"?0:12}px">${lab}</label>
+        ${m[k]?`<div class="logoprev" style="background:${bg}"><img src="${m[k]}"></div>
           <div style="display:flex;gap:8px;margin-top:8px">
-            <button class="sbtn" onclick="uploadLogo()">Replace logo</button>
-            <button class="sbtn" onclick="state.meta.logo=null;renderAll()">Remove logo</button></div>`
-        :`<button class="sbtn" onclick="uploadLogo()">Upload logo (PNG with transparency works best)</button>`}
+            <button class="sbtn" onclick="uploadLogo('${k}')">Replace</button>
+            <button class="sbtn" onclick="state.meta.${k}=null;renderAll()">Remove</button></div>`
+        :`<button class="sbtn" onclick="uploadLogo('${k}')">Upload logo</button>`}`).join("")}
+        <div class="mut" style="margin-top:8px;line-height:1.5">Use PNG files with a transparent background. The dark mode logo is only used in the top bar when dark mode is on.</div>
       </div>
       <div>
         <div><label>Company / Organization</label><input value="${esc(m.company)}" placeholder="Shown on the cover and page headers when no logo is set" oninput="state.meta.company=this.value"></div>
@@ -481,6 +651,16 @@ function renderDocPanel(){
       <button class="sbtn" onclick="saveJSONNoImages()">Save Project (No Images)</button>
     </div>
   </div>
+  <div class="card"><h3>Start a New Build</h3>
+    <div class="mut" style="font-size:13px;line-height:1.6">
+      Reuse this procedure for the next unit or model. <b>Start New Build</b> clears every as-run record (execution records, signatures, timestamps, recorded data values, QC results and remarks, as-built photos, additional images, QC images, cover signatures)
+      and keeps the procedure itself (instructions, parts, tools, specs, warnings, QC criteria, CAD images, step status).
+      Save the finished build first; it is your record. Afterwards update the title, revision and scope, and save under a new file name.
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="sbtn" onclick="startNewBuild()">Start New Build</button>
+    </div>
+  </div>
   <div class="card"><h3>Revision History</h3>
     <table class="etab"><tr><th style="width:70px">Rev</th><th style="width:140px">Date</th><th>Description of Change</th><th style="width:160px">Author</th><th style="width:30px"></th></tr>
     ${state.revHistory.map((r,i)=>`<tr>
@@ -492,15 +672,16 @@ function renderDocPanel(){
     </table>
     <button class="addrow" onclick="state.revHistory.push({rev:'',date:'',desc:'',author:''});renderDocPanel()">+ Add revision</button>
   </div>
-  <div class="card"><h3>How this tool works &nbsp;<span class="pill">SOP Builder v${APP_VERSION}, released ${APP_DATE}</span></h3>
+  <div class="card"><h3>How this tool works &nbsp;<span class="pill">SOP the Builder v${APP_VERSION}, released ${APP_DATE}</span></h3>
+    <div style="font-size:14px;font-style:italic;margin-bottom:10px">Can we document it? Yes, we can.</div>
     <div class="mut" style="font-size:13px;line-height:1.65">
-      0. Right click a step or section in the left panel to <b>duplicate</b> or delete it. Duplicates keep all content but clear execution records and QC results.<br>
+      0. Right click a step or section in the left panel to <b>duplicate</b> or delete it. Duplicates keep all content but clear execution records and QC results. Every step has a <b>status</b> (Not started, In progress, Done, On hold, Skipped, Not applicable). Set it in the Step Definition card or in the bar at the end of the step; it shows in the left panel and on the printed step. Signing as operator marks a step Done, shown as a green tick in the left panel. The bar at the end of each step also has <b>Previous</b> and <b>Next</b> buttons. The sun / moon button in the top bar switches between light and dark mode.<br>
       1. Open this file directly in Chrome or Edge on your computer (not inside a preview window). Saving and exports need a real browser tab.<br>
       2. Build the procedure step by step in the left panel. For each step attach a <b>CAD screenshot</b> and a <b>real photo</b> (upload, drag and drop, or click a slot and press <b>Ctrl/Cmd+V</b> to paste).<br>
-      3. <b>Save Project</b> writes everything, including images, to a .json file. This is your master working file. Re-open it anytime with <b>Import Project</b>.<br>
-      4. <b>Export Excel</b> creates a .xlsx workbook with all steps, parts, tools, specs, execution records, and the CAD and photo images embedded per step. <b>Import Excel</b> reads that same workbook back in.<br>
+      3. <b>Save</b> (top bar) writes everything, including images, to a .json file. This is your master working file. The file name carries the date and time, so several saves on one day do not replace each other. Save and import dialogs reopen in the folder you used last. Re-open it anytime with <b>Open</b>.<br>
+      4. <b>Excel Export</b> creates a .xlsx workbook with all steps, parts, tools, specs, execution records, and the CAD and photo images embedded per step. <b>Excel Import</b> reads that same workbook back in.<br>
       5. <b>Preview / PDF</b> generates the formal document (cover page, revision history, TOC, steps, sign off summary, BOM appendix). Use the browser print dialog and choose Save as PDF.<br>
-      6. During assembly, use the <b>Execution Record</b> in each step to timestamp start and finish and digitally sign off.<br>
+      6. During assembly, use the <b>Execution Record</b> in each step. List your people once under <b>Assembly Team</b> on this page. In a step, click the operator name (this also stamps the start time), do the work, click <b>Sign as Operator</b> and confirm. The verifier clicks their name, signs and confirms.<br>
       7. The <b>Bill of Materials</b> view (left panel) aggregates every part, fastener, tool and consumable live. Names, part numbers and purchase links edited there propagate back into every step.<br>
       8. Reorder steps by <b>dragging them in the left panel</b>, including into a different section. Drag the divider next to the panel to resize it.<br>
       9. <b>Ctrl/Cmd+Z</b> undoes and <b>Ctrl/Cmd+Y</b> (or Shift+Z) redoes any edit, including deletes, moves, images and imports.<br>
@@ -562,6 +743,7 @@ function renderStepPanel(){
     <button class="movb" title="Move down" onclick="moveStep(1)">&#9660;</button>
     <button class="dngr" onclick="delStep()">Delete step</button></div>
 
+  ${STATUS_BANNER.includes(st.status)?`<div class="holdbar ${st.status}">${STEP_STATUS[st.status].toUpperCase()}${st.statusNote?": "+esc(st.statusNote):""}</div>`:""}
   <div class="card"><h3>Step Definition</h3>
     <div><label>Step Title</label><input value="${esc(st.title)}" oninput="S().title=this.value" onchange="renderTree()"></div>
     <div style="margin-top:10px"><label>Instructions (one action per line, numbered automatically)</label>
@@ -582,6 +764,11 @@ function renderStepPanel(){
         <input type="number" min="0" step="any" value="${esc(st.duration.v)}" placeholder="e.g. 45" oninput="S().duration.v=this.value">
         <select style="width:90px;flex:none" oninput="S().duration.u=this.value">${DUR_UNITS.map(u=>`<option ${st.duration.u===u?"selected":""}>${u}</option>`).join("")}</select></div></div>
       <div><label>Parallel Activity (optional)</label><input value="${esc(st.parallel)}" placeholder="e.g. Can run during Step 3.5 cure" oninput="S().parallel=this.value"></div>
+    </div>
+    <div class="grid g2" style="margin-top:10px">
+      <div><label>Step Status</label><select oninput="S().status=this.value;renderTree();renderStepPanel()">
+        ${Object.entries(STEP_STATUS).map(([k,v])=>`<option value="${k}" ${st.status===k?"selected":""}>${v}</option>`).join("")}</select></div>
+      <div><label>Status Reason (printed for On hold, Skipped and Not applicable)</label><input value="${esc(st.statusNote)}" placeholder="e.g. On hold until the bonding fixture is ready" oninput="S().statusNote=this.value" onchange="renderStepPanel()"></div>
     </div>
   </div>
 
@@ -614,6 +801,25 @@ function renderStepPanel(){
     <button class="sbtn" style="border-style:dashed;color:var(--blue)" onclick="addCustomPPE()">+ New PPE option</button></div>
     <div class="mut" style="margin-top:8px">New PPE options are added globally and become selectable in every step.</div></div>
 
+  <div class="card"><h3>Recorded Data</h3>
+    <div class="mut" style="margin-bottom:10px;line-height:1.5">One row for every value the operator must record in this step: torque applied, a measurement, a serial or lot number, a pass / fail check. Set the unit and limits once. Enter the value in the blue field during the build. Values are cleared by Start New Build and when a step is duplicated.</div>
+    ${st.records.length?`<table class="etab rectab"><tr><th>What to record</th><th style="width:112px">Type</th><th style="width:86px">Unit</th><th style="width:78px">Min</th><th style="width:78px">Max</th><th style="width:150px">Recorded value</th><th style="width:112px">Result</th><th style="width:30px"></th></tr>
+    ${st.records.map((r,i)=>{ const num=r.type==="Number";
+      return `<tr>
+        <td><input value="${esc(r.label)}" placeholder="e.g. Torque applied, bolt 1" oninput="S().records[${i}].label=this.value"></td>
+        <td><select oninput="S().records[${i}].type=this.value;renderStepPanel()">${REC_TYPES.map(t=>`<option ${r.type===t?"selected":""}>${t}</option>`).join("")}</select></td>
+        <td><input list="unitlist" value="${num?esc(r.unit):""}" ${num?"":"disabled"} placeholder="unit" oninput="S().records[${i}].unit=this.value"></td>
+        <td><input type="number" step="any" value="${num?esc(r.min):""}" ${num?"":"disabled"} placeholder="min" oninput="S().records[${i}].min=this.value;recRefresh(${i})"></td>
+        <td><input type="number" step="any" value="${num?esc(r.max):""}" ${num?"":"disabled"} placeholder="max" oninput="S().records[${i}].max=this.value;recRefresh(${i})"></td>
+        <td class="val">${r.type==="Pass / Fail"
+          ? `<select oninput="S().records[${i}].value=this.value;recRefresh(${i})">${["","PASS","FAIL","N/A"].map(o=>`<option value="${o}" ${r.value===o?"selected":""}>${o||"not recorded"}</option>`).join("")}</select>`
+          : `<input ${num?'type="number" step="any"':""} value="${esc(r.value)}" placeholder="${num?"value":"enter text"}" oninput="S().records[${i}].value=this.value;recRefresh(${i})">`}</td>
+        <td id="recst${i}">${recChip(r)}</td>
+        <td><button class="rowdel" onclick="S().records.splice(${i},1);renderAll()">&#10005;</button></td></tr>`; }).join("")}
+    </table>`:""}
+    <datalist id="unitlist">${REC_UNITS.map(u=>`<option value="${u}">`).join("")}</datalist>
+    <button class="addrow" onclick="S().records.push(normRecord({type:'Number'}));renderStepPanel()">+ Add field to record</button></div>
+
   <div class="card"><h3>QC Checkpoint / Verification</h3>
     <div><label>Acceptance Criteria</label><textarea rows="3" placeholder="What must be true for this step to pass" oninput="S().qc.criteria=this.value">${esc(st.qc.criteria)}</textarea></div>
     <div class="grid g2" style="margin-top:10px">
@@ -622,7 +828,7 @@ function renderStepPanel(){
         <option ${st.qc.result==="PASS"?"selected":""}>PASS</option>
         <option ${st.qc.result==="FAIL"?"selected":""}>FAIL</option>
         <option ${st.qc.result==="N/A"?"selected":""}>N/A</option></select></div>
-      <div><label>Remarks / Measured Values</label><input value="${esc(st.qc.remarks)}" oninput="S().qc.remarks=this.value"></div>
+      <div><label>Remarks</label><input value="${esc(st.qc.remarks)}" oninput="S().qc.remarks=this.value"></div>
     </div>
     <div style="margin-top:12px"><label>QC / Inspection Images (defects, measurements, evidence)</label>
       <div class="imgrow">
@@ -636,13 +842,13 @@ function renderStepPanel(){
 
   <div class="card"><h3>Execution Record and Sign-off</h3>
     <div class="grid g2">
-      <div><label>Performed By</label><input value="${esc(ex.performedBy)}" oninput="S().exec.performedBy=this.value"></div>
-      <div><label>Verified By (QA / Witness)</label><input value="${esc(ex.verifiedBy)}" oninput="S().exec.verifiedBy=this.value"></div>
+      <div><label>Performed By</label><input value="${esc(ex.performedBy)}" oninput="S().exec.performedBy=this.value">${teamChips("op")}</div>
+      <div><label>Verified By (QA / Witness)</label><input value="${esc(ex.verifiedBy)}" oninput="S().exec.verifiedBy=this.value">${teamChips("ver")}</div>
     </div>
     <div class="grid g2" style="margin-top:10px">
       <div><label>Start Date / Time</label><div style="display:flex;gap:6px">
         <input type="datetime-local" value="${esc(ex.start)}" oninput="S().exec.start=this.value">
-        <button class="sbtn" onclick="S().exec.start=nowLocal();renderStepPanel()">Now</button></div></div>
+        <button class="sbtn" onclick="S().exec.start=nowLocal();if(!S().status)S().status='progress';renderAll()">Now</button></div></div>
       <div><label>End Date / Time</label><div style="display:flex;gap:6px">
         <input type="datetime-local" value="${esc(ex.end)}" oninput="S().exec.end=this.value">
         <button class="sbtn" onclick="S().exec.end=nowLocal();renderStepPanel()">Now</button></div></div>
@@ -652,14 +858,31 @@ function renderStepPanel(){
         ${ex.opSign ? `<div class="sigline">${esc(ex.opSign.name)}</div><div class="sigmeta">Digitally signed ${esc(ex.opSign.time)}</div>
           <button class="sbtn" style="margin-top:6px" onclick="S().exec.opSign=null;renderAll()">Clear signature</button>`
         : `<button class="sbtn" onclick="signStep('opSign')">Sign as Operator</button>
-           <div class="sigmeta">Stamps your name + date/time as a digital signature</div>`}</div>
+           <div class="sigmeta">One confirmation. Stamps the operator name, date and time, and the end time if it is empty.</div>`}</div>
       <div class="sigbox"><label>Verifier Signature</label>
         ${ex.verSign ? `<div class="sigline">${esc(ex.verSign.name)}</div><div class="sigmeta">Digitally signed ${esc(ex.verSign.time)}</div>
           <button class="sbtn" style="margin-top:6px" onclick="S().exec.verSign=null;renderAll()">Clear signature</button>`
         : `<button class="sbtn" onclick="signStep('verSign')">Sign as Verifier</button>
-           <div class="sigmeta">Stamps verifier name + date/time</div>`}</div>
-    </div></div>`;
+           <div class="sigmeta">One confirmation. Stamps the verifier name, date and time.</div>`}</div>
+    </div></div>
+  <div class="stepnav">
+    <button class="sbtn navb" onclick="gotoStep(-1)" ${stepAt(-1)?"":"disabled"}>&#8592; Previous step</button>
+    <div class="navmid"><span>Step status</span><select oninput="S().status=this.value;renderAll()">
+      ${Object.entries(STEP_STATUS).map(([k,v])=>`<option value="${k}" ${st.status===k?"selected":""}>${v}</option>`).join("")}</select></div>
+    <div class="grow"></div>
+    <button class="sbtn navb" onclick="gotoStep(1)" ${stepAt(1)?"":"disabled"}>Next step &#8594;</button>
+    <button class="tbtn primary navb" onclick="gotoStep(1,true)">${stepAt(1)?"Mark done and go to next &#8594;":"Mark done"}</button>
+  </div>`;
   initInstrUI();
+}
+function flatSteps(){ const a=[]; state.sections.forEach(sc=>sc.steps.forEach(st=>a.push({sc,st}))); return a; }
+function stepAt(d){ const a=flatSteps(); const i=a.findIndex(x=>x.st.id===sel.stepId); return i<0?null:(a[i+d]||null); }
+function gotoStep(d, markDone){
+  const st=S(); if(!st) return;
+  if(markDone && (st.status===""||st.status==="progress")){ pushHistory(); st.status="done"; }
+  const t=stepAt(d);
+  if(t) selectStep(t.sc.id, t.st.id);
+  else { renderAll(); flash(d>0?"This is the last step":"This is the first step"); }
 }
 
 /* ---- line based instruction editor ---- */
@@ -714,7 +937,8 @@ function addCustomPPE(){
 }
 function delStep(){ const st=S(); if(!confirm(`Delete step "${st.title}"?`))return; pushHistory(); const sc=findSect(sel.sectId); sc.steps=sc.steps.filter(s=>s.id!==st.id); selectDoc(); }
 function moveStep(d){ const sc=findSect(sel.sectId); const i=sc.steps.findIndex(s=>s.id===sel.stepId), j=i+d; if(j<0||j>=sc.steps.length)return; [sc.steps[i],sc.steps[j]]=[sc.steps[j],sc.steps[i]]; renderAll(); }
-function uploadLogo(){
+function uploadLogo(key){
+  key = key||"logo";
   const inp=document.createElement("input"); inp.type="file"; inp.accept="image/*";
   inp.onchange=()=>{
     const f=inp.files[0]; if(!f) return;
@@ -728,7 +952,7 @@ function uploadLogo(){
         c.width=Math.round(img.width*scl); c.height=Math.round(img.height*scl);
         c.getContext("2d").drawImage(img,0,0,c.width,c.height);
         pushHistory();
-        state.meta.logo=c.toDataURL("image/png"); /* PNG keeps transparency */
+        state.meta[key]=c.toDataURL("image/png"); /* PNG keeps transparency */
         renderAll(); flash("Logo saved into the project");
       };
       img.src=rd.result;
@@ -745,13 +969,41 @@ function signDoc(role, nameKey){
   if(!state.meta[nameKey]) state.meta[nameKey]=name.trim();
   renderDocPanel();
 }
+function teamList(){ return (state.team||[]).filter(p=>(p.name||"").trim()); }
+function teamChips(which){
+  const st=S(), cur=((which==="op"?st.exec.performedBy:st.exec.verifiedBy)||"").trim().toLowerCase();
+  const t=teamList();
+  if(!t.length) return `<div class="sigmeta">Tip: add your team on the Document page to pick names here with one click.</div>`;
+  return `<div class="teamrow">${t.map((p,i)=>`<button class="who ${p.name.trim().toLowerCase()===cur?"on":""}" onclick="pickPerson('${which}',${i})">${esc(p.name)}${p.role?`<small>${esc(p.role)}</small>`:""}</button>`).join("")}</div>`;
+}
+function pickPerson(which, i){
+  const st=S(), p=teamList()[i]; if(!st||!p) return;
+  if(which==="op"){
+    st.exec.performedBy=p.name.trim();
+    if(!st.exec.start) st.exec.start=nowLocal();
+    if(!st.status) st.status="progress";
+  } else st.exec.verifiedBy=p.name.trim();
+  renderAll();
+}
 function signStep(which){
-  const st=S(); const def = which==="opSign" ? (st.exec.performedBy||state.meta.preparedBy) : st.exec.verifiedBy;
-  const name = prompt("Enter name to sign:", def||"");
-  if(!name) return;
-  st.exec[which] = {name:name.trim(), time:new Date().toLocaleString()};
-  if(which==="opSign" && !st.exec.performedBy) st.exec.performedBy=name.trim();
-  if(which==="verSign" && !st.exec.verifiedBy) st.exec.verifiedBy=name.trim();
+  const st=S(), isOp=which==="opSign", sc=findSect(sel.sectId);
+  let name=((isOp?st.exec.performedBy:st.exec.verifiedBy)||"").trim();
+  if(!name){
+    name=prompt("Enter name to sign:", isOp?(state.meta.preparedBy||""):"");
+    if(!name||!name.trim()) return;
+    name=name.trim();
+  }
+  const now=new Date(), other=isOp?st.exec.verSign:st.exec.opSign;
+  let msg=`Sign Step ${stepNo(sc,st)} as ${isOp?"operator":"verifier"}?\n\n${st.title}\n\nName: ${name}\nDate and time: ${now.toLocaleString()}`;
+  if(other && (other.name||"").trim().toLowerCase()===name.toLowerCase()) msg+="\n\nNote: the operator and the verifier are the same person.";
+  if(!confirm(msg)) return;
+  st.exec[which] = {name:name, time:now.toLocaleString()};
+  if(isOp){
+    if(!st.exec.performedBy) st.exec.performedBy=name;
+    if(!st.exec.start) st.exec.start=nowLocal();
+    if(!st.exec.end) st.exec.end=nowLocal();
+    if(st.status===""||st.status==="progress") st.status="done";
+  } else if(!st.exec.verifiedBy) st.exec.verifiedBy=name;
   renderAll();
 }
 
@@ -864,9 +1116,58 @@ document.addEventListener("click", e=>{
   if(b.closest("#topbar")||b.closest("#printwrap")) return;
   const oc=(b.getAttribute("onclick")||"").trim();
   if(!oc) return;
-  if(/^(select|event\.stopPropagation\(\);pickImage|pickImage|delStep|delSection|hidePreview|showPreview|ctxDup|ctxDel)/.test(oc)) return;
+  if(/^(select|gotoStep|event\.stopPropagation\(\);pickImage|pickImage|delStep|delSection|hidePreview|showPreview|ctxDup|ctxDel|startNewBuild)/.test(oc)) return;
   pushHistory();
 }, true);
+/* ================= RECORDED DATA ================= */
+function recRefresh(i){
+  const st=S(); if(!st) return;
+  const c=$("recst"+i); if(c) c.innerHTML=recChip(st.records[i]);
+  renderTree();
+}
+function recFind(sectId, stepId){ const sc=findSect(sectId); return sc?sc.steps.find(s=>s.id===stepId):null; }
+function recSet(sectId, stepId, i, val, key){
+  const st=recFind(sectId, stepId); if(!st||!st.records[i]) return;
+  st.records[i].value=val;
+  const c=$("rv_"+key); if(c) c.innerHTML=recChip(st.records[i]);
+  recSummary(); renderTree();
+}
+function recCounts(){
+  let total=0, filled=0, bad=0;
+  state.sections.forEach(sc=>sc.steps.forEach(st=>(st.records||[]).forEach(r=>{ total++; if(recFilled(r)) filled++; if(recStatus(r)==="bad") bad++; })));
+  return {total, filled, bad};
+}
+function recSummary(){
+  const c=recCounts(), el=$("recsum"); if(!el) return;
+  el.innerHTML=`<div><b>${c.total}</b><span>Fields</span></div><div><b>${c.filled}</b><span>Recorded</span></div><div><b>${c.total-c.filled}</b><span>Still open</span></div><div><b style="color:${c.bad?"#c62828":"inherit"}">${c.bad}</b><span>Out of limits or failed</span></div>`;
+}
+function renderRecPanel(){
+  let h=`<div class="stephdr"><div class="big">Recorded Data</div><span class="pill">all values from all steps</span></div>
+  <div class="card"><div class="mut" style="font-size:13px;line-height:1.6;margin-bottom:12px">
+    Every field defined in a step's <b>Recorded Data</b> card is listed here. Enter or correct values in the blue fields: they are the same values shown inside the steps. To add a field or change its unit or limits, open the step (click the step number).</div>
+    <div class="recsum" id="recsum"></div></div>`;
+  let any=false;
+  state.sections.forEach((sc,si)=>{
+    const steps=sc.steps.filter(st=>(st.records||[]).length); if(!steps.length) return; any=true;
+    h+=`<div class="card"><h3>${si+1}. ${esc(sc.title)}</h3>
+      <table class="etab rectab"><tr><th style="width:52px">Step</th><th>What to record</th><th style="width:130px">Limits</th><th style="width:170px">Recorded value</th><th style="width:60px">Unit</th><th style="width:112px">Result</th></tr>
+      ${steps.map(st=>st.records.map((r,i)=>{ const key=st.id+"_"+i, num=r.type==="Number";
+        const set=`recSet('${sc.id}','${st.id}',${i},this.value,'${key}')`;
+        return `<tr>
+          <td>${i===0?`<span class="recstep" title="${esc(st.title)}" onclick="selectStep('${sc.id}','${st.id}')">${stepNo(sc,st)}</span>`:""}</td>
+          <td>${esc(r.label)||'<span class="mut">(no label)</span>'} ${stagHTML(st)}</td>
+          <td><span class="reclim">${esc(recLimits(r))}</span></td>
+          <td class="val">${r.type==="Pass / Fail"
+            ? `<select oninput="${set}">${["","PASS","FAIL","N/A"].map(o=>`<option value="${o}" ${r.value===o?"selected":""}>${o||"not recorded"}</option>`).join("")}</select>`
+            : `<input ${num?'type="number" step="any"':""} value="${esc(r.value)}" placeholder="${num?"value":"enter text"}" oninput="${set}">`}</td>
+          <td><span class="reclim">${num?esc(r.unit):""}</span></td>
+          <td id="rv_${key}">${recChip(r)}</td></tr>`; }).join("")).join("")}
+      </table></div>`;
+  });
+  if(!any) h+=`<div class="card"><div class="mut">No fields defined yet. Open a step and use <b>+ Add field to record</b> in its Recorded Data card.</div></div>`;
+  $("main").innerHTML=h; recSummary();
+}
+
 let BOM_CACHE = [];
 function bomCollect(){
   const map = new Map();
@@ -935,13 +1236,44 @@ function renderBOMPanel(){
 }
 
 /* ================= SAVE / LOAD (JSON) ================= */
+/* ---- remember the last folder used for saving or importing ----
+   The pickers share one id, so the browser reopens them in the folder used last time.
+   The last file handle is also kept (in memory and in IndexedDB) and passed as startIn. */
+const PICKER_ID = "sopbuilder";
+let lastHandle = null;
+function handleDB(){ return new Promise((res,rej)=>{ const r=indexedDB.open("sopbuilder",1);
+  r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function rememberHandle(h){ lastHandle=h;
+  try{ const db=await handleDB(); db.transaction("kv","readwrite").objectStore("kv").put(h,"lastHandle"); }catch(e){} }
+(async function(){ try{ const db=await handleDB(); const rq=db.transaction("kv").objectStore("kv").get("lastHandle");
+  rq.onsuccess=()=>{ if(rq.result && !lastHandle) lastHandle=rq.result; }; }catch(e){} })();
+function pickerOpts(o){ o.id=PICKER_ID; if(lastHandle) o.startIn=lastHandle; return o; }
+async function pickOpen(types, inputId, handler){
+  if(window.showOpenFilePicker){
+    let h=null;
+    try{ [h]=await showOpenFilePicker(pickerOpts({types:types, multiple:false})); }
+    catch(e){
+      if(e.name==="AbortError") return;
+      try{ lastHandle=null; [h]=await showOpenFilePicker({id:PICKER_ID, types:types, multiple:false}); }
+      catch(e2){ if(e2.name==="AbortError") return; h=null; }
+    }
+    if(h){ rememberHandle(h); handler({files:[await h.getFile()], value:""}); return; }
+  }
+  $(inputId).click();
+}
+function openProject(){ pickOpen([{description:"SOP the Builder Project", accept:{"application/json":[".json"]}}], "loadfile", loadJSON); }
+function openExcel(){ pickOpen([{description:"Excel Workbook", accept:{"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":[".xlsx"]}}], "xlsxfile", importXLSX); }
+/* local date and time for file names, e.g. 2026-12-17_1432 */
+function fileStamp(){ const d=new Date(), p=n=>String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"_"+p(d.getHours())+p(d.getMinutes()); }
 async function saveBlob(blob, fname, types){
   if(window.showSaveFilePicker){
     try{
-      const h = await showSaveFilePicker({suggestedName:fname, types:types});
+      const h = await showSaveFilePicker(pickerOpts({suggestedName:fname, types:types}));
       const w = await h.createWritable(); await w.write(blob); await w.close();
+      rememberHandle(h);
       flash("Saved: "+fname); return true;
-    }catch(e){ if(e.name==="AbortError") return false; /* fall through to download */ }
+    }catch(e){ if(e.name==="AbortError") return false; lastHandle=null; /* fall through to download */ }
   }
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob); a.download=fname;
@@ -976,6 +1308,20 @@ function recompressDataURL(dataURL){
     img.src=dataURL;
   });
 }
+function startNewBuild(){
+  if(!confirm("Start a new build from this procedure?\n\nThis CLEARS all as-run records: execution records, signatures, timestamps, recorded data values, QC results and remarks, as-built photos, additional images, QC images and cover signatures.\n\nThis KEEPS the procedure: instructions, parts, tools, specs, warnings, recorded data fields with their units and limits, QC criteria, CAD images and step status.\n\nSave the current project first so the finished build record is not lost. Continue?")) return;
+  pushHistory();
+  state.sections.forEach(sc=>sc.steps.forEach(st=>{
+    st.exec={performedBy:"",start:"",end:"",opSign:null,verifiedBy:"",verSign:null};
+    st.qc.result=""; st.qc.remarks=""; st.qc.images=[];
+    (st.records||[]).forEach(r=>r.value="");
+    if(st.status==="progress"||st.status==="done") st.status="";
+    st.images.real=null; st.images.extra=[];
+  }));
+  state.meta.sigs={prepared:null,reviewed:null,approved:null};
+  selectDoc();
+  flash("New build started. Update title, revision and scope, then Save the project under a new name.");
+}
 async function optimizeImages(){
   const refs=allImageRefs();
   if(!refs.length){ flash("No images to optimize"); return; }
@@ -998,21 +1344,21 @@ function saveJSONNoImages(){
     st.qc.images=[];
   }));
   const blob=new Blob([JSON.stringify(clone)],{type:"application/json"});
-  saveBlob(blob, baseName()+"_text_only.json",
-    [{description:"SOP Builder Project (text only)", accept:{"application/json":[".json"]}}]);
+  saveBlob(blob, baseName()+"_"+fileStamp()+"_text_only.json",
+    [{description:"SOP the Builder Project (text only)", accept:{"application/json":[".json"]}}]);
 }
 function saveJSON(){
   state.__appVersion=APP_VERSION;
   const blob=new Blob([JSON.stringify(state)],{type:"application/json"});
-  saveBlob(blob, baseName()+"_"+new Date().toISOString().slice(0,10)+".json",
-    [{description:"SOP Builder Project", accept:{"application/json":[".json"]}}]);
+  saveBlob(blob, baseName()+"_"+fileStamp()+".json",
+    [{description:"SOP the Builder Project", accept:{"application/json":[".json"]}}]);
 }
 function loadJSON(inp){
   const f=inp.files[0]; if(!f) return;
   const rd=new FileReader();
   rd.onload=()=>{ try{
       const d=JSON.parse(rd.result);
-      if(!d.meta||!d.sections) throw new Error("Not a SOP Builder project file");
+      if(!d.meta||!d.sections) throw new Error("Not a SOP the Builder project file");
       pushHistory();
       if(d.__textOnly){
         const cur={};
@@ -1033,7 +1379,7 @@ function loadJSON(inp){
 window.addEventListener("beforeunload", e=>{ e.preventDefault(); e.returnValue=""; });
 
 /* ================= EXCEL (ExcelJS, images embedded) ================= */
-const STEP_COLS = ["Step No.","Section","Title","Instructions","CAD Image","As-Built Photo","Est. Duration","Parallel Activity","PPE","Warnings","QC Criteria","QC Result","QC Remarks","Performed By","Start","End","Operator Signature","Verified By","Verifier Signature"];
+const STEP_COLS = ["Step No.","Section","Title","Instructions","CAD Image","As-Built Photo","Est. Duration","Parallel Activity","PPE","Warnings","QC Criteria","QC Result","QC Remarks","Performed By","Start","End","Operator Signature","Verified By","Verifier Signature","Status","Status Reason"];
 const COL_CAD = 5, COL_PHOTO = 6; // 1-based
 function loadExcelJS(){
   return new Promise((res,rej)=>{
@@ -1055,12 +1401,13 @@ function styleHeader(ws){
 async function buildWorkbook(){
   await loadExcelJS();
   const wb=new ExcelJS.Workbook();
-  wb.creator="SOP Builder";
+  wb.creator="SOP the Builder";
   const m=state.meta;
   const wsD=wb.addWorksheet("Document");
   [["Document Title",m.title],["Subtitle",m.subtitle],["Document No.",m.docNo],["Revision",m.rev],
    ["Date",m.date],["Program",m.program],["Site",m.site],["Prepared By",m.preparedBy],
    ["Reviewed By",m.reviewedBy],["Approved By",m.approvedBy],["Custom PPE",(state.customPPE||[]).join("; ")],
+   ["Team",(state.team||[]).filter(p=>p.name).map(p=>p.name+(p.role?" ("+p.role+")":"")).join("; ")],
    ["Company",m.company],["Footer Text",m.footerText],["Confidentiality",m.confidential],
    ["Scope",m.scope],["General Notes",m.generalNotes]
   ].forEach(r=>wsD.addRow(r));
@@ -1069,11 +1416,12 @@ async function buildWorkbook(){
 
   const wsS=wb.addWorksheet("Steps");
   wsS.addRow(STEP_COLS); styleHeader(wsS);
-  const widths=[8,26,36,60,26,26,12,26,24,40,36,10,20,16,17,17,24,16,24];
+  const widths=[8,26,36,60,26,26,12,26,24,40,36,10,20,16,17,17,24,16,24,12,30];
   widths.forEach((w,i)=>wsS.getColumn(i+1).width=w);
   const wsP=wb.addWorksheet("Parts");   wsP.addRow(["Step No.","Type","Part Name","Part No.","Qty","Purchase Link"]); styleHeader(wsP); [10,13,44,24,8,40].forEach((w,i)=>wsP.getColumn(i+1).width=w);
   const wsT=wb.addWorksheet("Tools");   wsT.addRow(["Step No.","Type","Tool / Consumable","Spec","Purchase Link"]); styleHeader(wsT); [10,13,32,52,40].forEach((w,i)=>wsT.getColumn(i+1).width=w);
   const wsQ=wb.addWorksheet("Specs");   wsQ.addRow(["Step No.","Item","Value / Material","Pattern / Mix / Cure"]); styleHeader(wsQ); [10,30,34,50].forEach((w,i)=>wsQ.getColumn(i+1).width=w);
+  const wsR=wb.addWorksheet("Records"); wsR.addRow(["Step No.","What to record","Type","Unit","Min","Max","Recorded Value","Result"]); styleHeader(wsR); [10,48,12,10,10,10,24,16].forEach((w,i)=>wsR.getColumn(i+1).width=w);
   const wsB=wb.addWorksheet("BOM");     wsB.addRow(["Category","Name","Part No. / Spec","Total Qty","Purchase Link","Used in Steps"]); styleHeader(wsB); [14,42,30,12,40,30].forEach((w,i)=>wsB.getColumn(i+1).width=w);
   const wsX=wb.addWorksheet("Extra Images"); wsX.addRow(["Step No.","Caption","Image"]); styleHeader(wsX); [10,40,40].forEach((w,i)=>wsX.getColumn(i+1).width=w);
 
@@ -1087,7 +1435,7 @@ async function buildWorkbook(){
       st.warnings.filter(w=>w.text).map(w=>w.type+": "+w.text).join(" | "),
       st.qc.criteria,st.qc.result,st.qc.remarks,ex.performedBy,ex.start,ex.end,
       ex.opSign?ex.opSign.name+" @ "+ex.opSign.time:"",ex.verifiedBy,
-      ex.verSign?ex.verSign.name+" @ "+ex.verSign.time:""]);
+      ex.verSign?ex.verSign.name+" @ "+ex.verSign.time:"",st.status||"",st.statusNote||""]);
     row.alignment={vertical:"top",wrapText:true};
     const hasImg = st.images.cad||st.images.real;
     row.height = hasImg?110:45;
@@ -1097,6 +1445,7 @@ async function buildWorkbook(){
     st.parts.forEach(p=>wsP.addRow([no,p.type,p.name,p.pn,p.qty,p.link]));
     st.tools.forEach(t=>wsT.addRow([no,t.type,t.name,t.spec,t.link]));
     st.specs.forEach(s=>wsQ.addRow([no,s.item,s.value,s.cure]));
+    (st.records||[]).forEach(r=>wsR.addRow([no,r.label,r.type,r.unit,r.min,r.max,r.value,recResultText(r)]));
     st.images.extra.forEach(im=>{
       const xr=wsX.addRow([no,im.caption,""]); xr.height=110;
       addSheetImg(wsX, im.data, 2, xr.number-1);
@@ -1118,7 +1467,7 @@ async function exportXLSX(){
     const wb=await buildWorkbook();
     const buf=await wb.xlsx.writeBuffer();
     const blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
-    await saveBlob(blob, baseName()+".xlsx",
+    await saveBlob(blob, baseName()+"_"+fileStamp()+".xlsx",
       [{description:"Excel Workbook", accept:{"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":[".xlsx"]}}]);
   }catch(e){ alert("Excel export failed: "+e.message); }
 }
@@ -1159,6 +1508,7 @@ async function importXLSX(inp){
       st.qc={criteria:g(11),result:g(12),remarks:g(13),images:[]};
       st.exec.performedBy=g(14); st.exec.start=g(15); st.exec.end=g(16);
       st.exec.opSign=parseSig(g(17)); st.exec.verifiedBy=g(18); st.exec.verSign=parseSig(g(19));
+      st.status=STEP_STATUS[g(20)]!==undefined?g(20):""; st.statusNote=g(21);
       sec.steps.push(st); byNo[no]={step:st,row:row.number};
     });
     const addRows=(name,fn)=>{ const ws=wb.getWorksheet(name); if(!ws) return;
@@ -1167,6 +1517,7 @@ async function importXLSX(inp){
     addRows("Parts",(st,g)=>st.parts.push({type:g(2)||"Part",name:g(3),pn:g(4),qty:g(5),link:g(6)}));
     addRows("Tools",(st,g)=>st.tools.push({type:g(2)||"Tool",name:g(3),spec:g(4),link:g(5)}));
     addRows("Specs",(st,g)=>st.specs.push({item:g(2),value:g(3),cure:g(4)}));
+    addRows("Records",(st,g)=>st.records.push(normRecord({label:g(2),type:g(3),unit:g(4),min:g(5),max:g(6),value:g(7)})));
     // images on Steps sheet
     (wsS.getImages()||[]).forEach(im=>{
       const media=wb.model.media[+im.imageId] || wb.model.media.find(m=>m.index==im.imageId);
@@ -1204,6 +1555,7 @@ async function importXLSX(inp){
         company:md["Company"]??state.meta.company, footerText:md["Footer Text"]??state.meta.footerText,
         confidential:md["Confidentiality"]??state.meta.confidential});
       if(md["Custom PPE"]) state.customPPE=md["Custom PPE"].split(";").map(s=>s.trim()).filter(Boolean);
+      if(md["Team"]) state.team=md["Team"].split(";").map(s=>s.trim()).filter(Boolean).map(s=>{ const k=/^(.*?)\s*\((.*)\)$/.exec(s); return k?{name:k[1],role:k[2]}:{name:s,role:""}; });
     }
     if(!newSections.length) throw new Error("No steps found in the workbook.");
     state.sections=newSections; migrate(state); selectDoc(); flash("Excel imported: "+Object.keys(byNo).length+" steps");
@@ -1236,7 +1588,7 @@ function pagedCSS(){
   const m=state.meta;
   return `
   @page{ size: letter; margin: 26mm 14mm 19mm 14mm;
-    @top-left{ content: ${state.meta.logo ? "element(pghead)" : `"${cssStr(m.company)}"`}; vertical-align: middle; font-family: Arial, sans-serif; font-size: 10px; font-weight: bold; color: #1d1d1f; }
+    @top-left{ content: ${(state.meta.logo||state.meta.logoDark) ? "element(pghead)" : `"${cssStr(m.company)}"`}; vertical-align: middle; font-family: Arial, sans-serif; font-size: 10px; font-weight: bold; color: #1d1d1f; }
     @top-right{ content: "${cssStr(m.docNo)}  Rev ${cssStr(m.rev)}"; font-family: Arial, sans-serif; font-size: 9.5px; color: #56606a; vertical-align: middle; }
     @bottom-left{ content: "${cssStr(m.title)}"; font-family: Arial, sans-serif; font-size: 9px; color: #66707a; }
     @bottom-center{ content: "${cssStr(m.footerText)}"; font-family: Arial, sans-serif; font-size: 9px; color: #66707a; }
@@ -1250,7 +1602,7 @@ function pagedCSS(){
   .pghead img{ height: 22px; }
   .pagebreak{ break-before: page; }
   .p-sect, .p-h2, .p-step-h{ break-after: avoid; }
-  .p-fig, .p-warn, .p-qc, .p-exec, .p-sig, .ptab tr{ break-inside: avoid; }
+  .p-fig, .p-warn, .p-hold, .p-qc, .p-exec, .p-sig, .ptab tr{ break-inside: avoid; }
   `;
 }
 let pagedBusy=false;
@@ -1278,6 +1630,7 @@ async function showPreview(){
   pagedBusy=false;
 }
 function hidePreview(){ document.body.classList.remove("preview","paged"); $("fallbackPrintStyle").disabled=false; }
+function pStag(st){ return STATUS_TAG[st.status]?` <span class="p-stag ${st.status}">${STEP_STATUS[st.status]}</span>`:""; }
 function pFig(img,label){
   if(!img) return "";
   return `<div class="p-fig"><img src="${img.data}"><div class="cap">${label}${img.caption?": "+esc(img.caption):""}</div></div>`;
@@ -1287,9 +1640,9 @@ function buildPrint(){
   const sig = r => m.sigs&&m.sigs[r] ? `<span class="covsig">${esc(m.sigs[r].name)}</span>` : "";
   const sigDate = r => m.sigs&&m.sigs[r] ? esc((m.sigs[r].time||"").split(",")[0]) : "";
   let h=`
-  ${m.logo?`<div class="pghead"><img src="${m.logo}"></div>`:""}
+  ${(m.logo||m.logoDark)?`<div class="pghead"><img src="${m.logo||m.logoDark}"></div>`:""}
   <div class="p-cover">
-    ${m.logo?`<img class="plogo" src="${m.logo}">`:(m.company?`<div style="font-size:24px;font-weight:800;letter-spacing:.04em;color:#1d1d1f">${esc(m.company)}</div>`:"")}
+    ${(m.logo||m.logoDark)?`<img class="plogo" src="${m.logo||m.logoDark}">`:(m.company?`<div style="font-size:24px;font-weight:800;letter-spacing:.04em;color:#1d1d1f">${esc(m.company)}</div>`:"")}
     <div class="rule"></div>
     <h1>${esc(m.title)}</h1>
     <div class="subt">${esc(m.subtitle)}</div>
@@ -1319,7 +1672,7 @@ function buildPrint(){
   <div class="p-h2">Table of Contents</div>
   <table class="ptab">${state.sections.map((sc,si)=>
     `<tr><td colspan="2" style="font-weight:800;background:#f2f4f6">${si+1}&nbsp;&nbsp;${esc(sc.title)}</td></tr>`+
-    sc.steps.map(st=>`<tr><td style="width:70px">${stepNo(sc,st)}</td><td>${esc(st.title)}</td></tr>`).join("")).join("")}
+    sc.steps.map(st=>`<tr><td style="width:70px">${stepNo(sc,st)}</td><td>${esc(st.title)}${pStag(st)}</td></tr>`).join("")).join("")}
   </table>`;
 
   state.sections.forEach((sc,si)=>{
@@ -1328,9 +1681,10 @@ function buildPrint(){
     sc.steps.forEach(st=>{
       const no=stepNo(sc,st); const ex=st.exec;
       h+=`<div class="p-step">
-        <div class="p-step-h"><span class="n">STEP ${no}</span><span class="t">${esc(st.title)}</span>
+        <div class="p-step-h"><span class="n">STEP ${no}</span><span class="t">${esc(st.title)}${pStag(st)}</span>
           ${durText(st)?`<span class="d">Est. ${esc(durText(st))}</span>`:""}</div>
         <div class="p-step-b">
+          ${STATUS_BANNER.includes(st.status)?`<div class="p-hold ${st.status}"><b>${STEP_STATUS[st.status].toUpperCase()}</b>${st.statusNote?": "+esc(st.statusNote):""}</div>`:""}
           ${st.parallel?`<div class="p-meta"><b>PARALLEL ACTIVITY:</b> ${esc(st.parallel)}</div>`:""}
           ${st.ppe.length?`<div class="p-meta"><b>PPE:</b> ${st.ppe.map(esc).join(" &middot; ")}</div>`:""}
           ${st.warnings.filter(w=>w.text).map(w=>`<div class="p-warn ${w.type}"><b>${w.type}:</b> ${esc(w.text)}</div>`).join("")}
@@ -1347,6 +1701,9 @@ function buildPrint(){
           ${st.specs.length?`<div class="p-sub">Torque, Adhesive and Process Specs</div>
             <table class="ptab"><tr><th style="width:200px">Item</th><th style="width:220px">Value / Material</th><th>Pattern / Mix / Cure</th></tr>
             ${st.specs.map(s=>`<tr><td>${esc(s.item)}</td><td>${esc(s.value)}</td><td>${esc(s.cure)}</td></tr>`).join("")}</table>`:""}
+          ${(st.records||[]).length?`<div class="p-sub">Recorded Data</div>
+            <table class="ptab"><tr><th>What to record</th><th style="width:120px">Limits</th><th style="width:150px">Recorded Value</th><th style="width:60px">Unit</th><th style="width:105px">Result</th></tr>
+            ${st.records.map(r=>`<tr><td>${esc(r.label)}</td><td>${esc(recLimits(r))}</td><td><b>${esc(r.value)}</b></td><td>${r.type==="Number"?esc(r.unit):""}</td><td class="${recStatus(r)==="bad"?"p-rec-bad":(recStatus(r)==="ok"?"p-rec-ok":"")}">${recResultText(r)}</td></tr>`).join("")}</table>`:""}
           ${(st.qc.criteria||st.qc.result||st.qc.images.length)?`<div class="p-qc"><div class="p-sub" style="margin-top:0">QC Checkpoint</div>
             ${st.qc.criteria?`<div class="p-desc" style="margin:2px 0">${esc(st.qc.criteria)}</div>`:""}
             <div>Result: <span class="r">${esc(st.qc.result||"-")}</span>${st.qc.remarks?` &nbsp;&middot;&nbsp; Remarks: ${esc(st.qc.remarks)}`:""}</div>
@@ -1365,11 +1722,19 @@ function buildPrint(){
 
   h+=`<div class="p-h2 pagebreak">Execution Sign-off Summary</div>
   <table class="ptab"><tr><th style="width:55px">Step</th><th>Title</th><th style="width:110px">Performed By</th><th style="width:120px">Start</th><th style="width:120px">End</th><th style="width:60px">QC</th><th style="width:110px">Verified By</th></tr>
-  ${state.sections.map(sc=>sc.steps.map(st=>`<tr><td>${stepNo(sc,st)}</td><td>${esc(st.title)}</td>
+  ${state.sections.map(sc=>sc.steps.map(st=>`<tr><td>${stepNo(sc,st)}</td><td>${esc(st.title)}${pStag(st)}</td>
     <td>${st.exec.opSign?esc(st.exec.opSign.name)+" &#10003;":esc(st.exec.performedBy)}</td>
     <td>${fmtDT(st.exec.start)}</td><td>${fmtDT(st.exec.end)}</td>
     <td>${esc(st.qc.result||"-")}</td>
     <td>${st.exec.verSign?esc(st.exec.verSign.name)+" &#10003;":esc(st.exec.verifiedBy)}</td></tr>`).join("")).join("")}</table>`;
+
+  if(recCounts().total){
+    const rc=recCounts();
+    h+=`<div class="p-h2 pagebreak">Recorded Data Summary</div>
+    <div class="p-desc">${rc.filled} of ${rc.total} fields recorded. ${rc.bad} out of limits or failed.</div>
+    <table class="ptab"><tr><th style="width:50px">Step</th><th>What to record</th><th style="width:110px">Limits</th><th style="width:140px">Recorded Value</th><th style="width:55px">Unit</th><th style="width:100px">Result</th></tr>
+    ${state.sections.map(sc=>sc.steps.map(st=>(st.records||[]).map(r=>`<tr><td>${stepNo(sc,st)}</td><td>${esc(r.label)}${pStag(st)}</td><td>${esc(recLimits(r))}</td><td><b>${esc(r.value)}</b></td><td>${r.type==="Number"?esc(r.unit):""}</td><td class="${recStatus(r)==="bad"?"p-rec-bad":(recStatus(r)==="ok"?"p-rec-ok":"")}">${recResultText(r)}</td></tr>`).join("")).join("")).join("")}</table>`;
+  }
 
   const bom=bomCollect();
   if(bom.length){
@@ -1409,6 +1774,8 @@ function freshCopyStep(st){
   cp.id=nid();
   cp.exec={performedBy:"",start:"",end:"",opSign:null,verifiedBy:"",verSign:null};
   cp.qc.result=""; cp.qc.remarks="";
+  (cp.records||[]).forEach(r=>r.value="");
+  if(cp.status==="progress"||cp.status==="done") cp.status="";
   return cp;
 }
 function ctxDup(kind, sectId, stepId){
@@ -1428,7 +1795,7 @@ function ctxDup(kind, sectId, stepId){
     state.sections.splice(i+1,0,cp);
     renderAll();
   }
-  flash("Duplicated (execution records and QC results are cleared on the copy)");
+  flash("Duplicated (execution records, recorded values and QC results are cleared on the copy)");
 }
 function ctxDel(kind, sectId, stepId){
   closeCtx();
@@ -1437,7 +1804,11 @@ function ctxDel(kind, sectId, stepId){
 }
 
 /* ================= INIT ================= */
-$("ver").textContent = "v"+APP_VERSION+" ("+APP_DATE+")";
+function applyTheme(t){ document.body.classList.toggle("dark", t==="dark"); const b=$("themeBtn"); if(b) b.title = t==="dark"?"Switch to light mode":"Switch to dark mode"; try{ updateBrand(); }catch(e){} }
+function toggleTheme(){ const t=document.body.classList.contains("dark")?"light":"dark"; applyTheme(t); try{ localStorage.setItem("sopTheme",t); }catch(e){} }
+(function(){ let t=null; try{ t=localStorage.getItem("sopTheme"); }catch(e){}
+  if(t!=="dark"&&t!=="light"){ try{ t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"; }catch(e){ t="light"; } }
+  applyTheme(t); })();
 migrate(state);
 renderAll();
 </script>
