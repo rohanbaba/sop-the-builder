@@ -1,5 +1,8 @@
 # SOP the Builder
 
+[![tests](https://github.com/rohanbaba/sop-the-builder/actions/workflows/tests.yml/badge.svg)](https://github.com/rohanbaba/sop-the-builder/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 *Can we document it? Yes, we can.*
 
 A single-file, browser-based tool for writing professional assembly procedures (SOPs) and running them at the bench. It is made for hardware teams that need step by step work instructions with images, torque and bonding specs, PPE, QC checkpoints, recorded data with limits, digital sign-offs, a live bill of materials, and a formal PDF at the end.
@@ -116,6 +119,10 @@ See [CHANGELOG.md](CHANGELOG.md) for the version history.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Tests
+
+The tests open the tool in a real browser, in Chrome's and Safari's engines, on every push. They check recorded limits, the parts list, sign-offs, saving and the printed procedure. To run them yourself, see the top of [`tests/app.test.mjs`](tests/app.test.mjs).
 
 ---
 
