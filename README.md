@@ -116,3 +116,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the version history.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+More tools like this: [rohanbaba.github.io](https://rohanbaba.github.io/)
